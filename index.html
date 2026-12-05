@@ -1,290 +1,63 @@
 <!doctype html>
-<html lang="hi">
+<html lang="en">
 <head>
-  <meta charset="utf-8" />
-  <meta name="viewport" content="width=device-width,initial-scale=1" />
-  <title>Emoji Guess Game</title>
-
-  <!-- Confetti Script -->
-  <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.6.0/dist/confetti.browser.min.js"></script>
-
-  <style>
-    :root{
-      --bg1:#0f1724; --bg2:#071028;
-      --glass: rgba(255,255,255,0.04);
-      --muted:#9aa7b2;
-    }
-    html,body{
-      height:100%; margin:0;
-      font-family:Inter,system-ui,Segoe UI,Roboto,'Noto Sans',sans-serif;
-      background: linear-gradient(180deg,var(--bg1),var(--bg2));
-      color:#e6f0f1;
-    }
-    .wrap{
-      min-height:100vh; display:flex;
-      align-items:center; justify-content:center;
-      padding:20px; flex-direction:column;
-    }
-    header{
-      display:flex; gap:12px; align-items:center;
-      margin-bottom:16px; text-align:left; width:100%;
-      max-width:450px;
-    }
-    .logo{
-      width:56px;height:56px;border-radius:12px;
-      background:linear-gradient(135deg,#8ef3a0,#4ad5ff);
-      display:flex;align-items:center;justify-content:center;
-      color:#012; font-weight:700;
-      animation:tilt 4s infinite linear;
-    }
-    @keyframes tilt{
-      0%{transform:rotate(-6deg)}
-      50%{transform:rotate(6deg)}
-      100%{transform:rotate(-6deg)}
-    }
-    .card{
-      width:100%; max-width:450px;
-      background:rgba(255,255,255,0.03);
-      border-radius:14px; padding:18px;
-      box-shadow:0 10px 30px rgba(0,0,0,0.6);
-    }
-
-    .scoreBox{
-      font-size:14px; margin-bottom:10px;
-      color:#b5beca;
-    }
-
-    .grid{
-      display:grid;
-      grid-template-columns:repeat(4,1fr);
-      gap:12px; width:100%;
-    }
-
-    .tile{
-      background:var(--glass);
-      border-radius:10px;
-      min-height:90px;
-      display:flex; flex-direction:column;
-      align-items:center; justify-content:center;
-      cursor:pointer; 
-      position:relative;
-      transition:0.25s ease, transform .4s;
-      overflow:hidden;
-    }
-
-    .tile:not(.revealed):hover{transform:scale(1.05); box-shadow:0 0 15px #2dc1ff55;}
-
-    /* flip animation */
-    .flip{
-      animation:flipAnim 0.4s forwards;
-    }
-    @keyframes flipAnim{
-      0%{transform:rotateY(0deg)}
-      100%{transform:rotateY(180deg)}
-    }
-
-    /* shake for sad */
-    .shake{
-      animation:shakeAnim 0.4s;
-    }
-    @keyframes shakeAnim{
-      25%{transform:translateX(-4px)}
-      50%{transform:translateX(4px)}
-      75%{transform:translateX(-4px)}
-      100%{transform:translateX(0)}
-    }
-
-    .emoji{font-size:36px; margin-bottom:8px;}
-    .tag{font-size:13px; font-weight:700; padding:5px 10px; border-radius:20px;}
-
-    .haa{background:#caffd8; color:#01340c;}
-    .nahi{background:#ffd7d7; color:#3c0202;}
-
-    .revealed{pointer-events:none;}
-
-    /* modal */
-    .modal{
-      position:fixed; inset:0; display:flex;
-      align-items:center; justify-content:center;
-      background:rgba(0,0,0,0.6); z-index:60;
-    }
-    .dialog{
-      background:#071428; padding:20px;
-      border-radius:12px; width:92%; max-width:420px;
-    }
-    .dialog input{
-      width:100%; padding:12px; border-radius:8px;
-      background:transparent; color:#fff;
-      border:1px solid rgba(255,255,255,0.06);
-    }
-    .btn{
-      padding:10px 14px; background:linear-gradient(90deg,#56e39f,#2dc1ff);
-      border:0; margin-top:12px; border-radius:12px;
-      font-weight:700; cursor:pointer;
-    }
-  </style>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#29192d">
+  <meta name="description" content="Fifteen December stories for Rinki, in colour.">
+  <title>December, for Rinki</title>
+  <link rel="stylesheet" href="styles.css">
+  <script src="stories.js" defer></script>
+  <script src="app.js" defer></script>
 </head>
+<body data-view="calendar">
+  <a class="skip" href="#stories">Skip to the stories</a>
+  <header class="masthead">
+    <a class="wordmark" href="#top"><span aria-hidden="true">✦</span> For <em>Rinki</em></a>
+    <nav class="primary" aria-label="Main navigation">
+      <a class="journey-nav" href="#stories">The stories</a>
+      <a class="switch" data-view-link href="all.html">View all days</a>
+    </nav>
+  </header>
 
-<body>
-  <div class="wrap">
-
-    <header>
-      <div class="logo">EG</div>
-      <div>
-        <h2 style="margin:0;">Emoji Guess Game</h2>
-        <div id="greet" style="font-size:14px;color:#9aa7b2;">Loading...</div>
+  <main id="top">
+    <section class="opening" aria-labelledby="main-title">
+      <div class="opening-inner">
+        <div class="opening-copy">
+          <p class="overline"><span></span> December 01–15, 2026</p>
+          <h1 id="main-title">December,<br><em>for Rinki.</em></h1>
+          <p class="opening-note">Fifteen little stories for the person who makes an ordinary day worth keeping.</p>
+          <div class="countdown-wrap">
+            <p id="birthday-label">Until the birthday</p>
+            <div class="countdown" id="birthday-clock" aria-labelledby="birthday-label"></div>
+          </div>
+          <a class="primary-button" href="#stories">Start the story <span aria-hidden="true">✧</span></a>
+        </div>
+        <div class="opening-art" aria-label="Two painted portraits of Rinki">
+          <div class="sun-orbit" aria-hidden="true"></div>
+          <span class="hero-star one" aria-hidden="true">✧</span><span class="hero-star two" aria-hidden="true">✦</span>
+          <figure class="hero-print hero-print-main"><img src="assets/art/a002.jpg" alt="Gold-toned oil painting of Rinki"></figure>
+          <figure class="hero-print hero-print-small"><img src="assets/art/a068.jpg" alt="Blue floral portrait of Rinki"></figure>
+          <div class="date-seal" aria-hidden="true"><span>DEC</span><strong>15</strong><span>✦</span></div>
+        </div>
       </div>
-    </header>
+    </section>
 
-    <div class="card">
-      <div class="scoreBox">
-        Hello <strong id="playerName"></strong> —  
-        <span id="score">😊: 0 / 20</span>
+    <section class="intro" id="stories" aria-labelledby="story-title">
+      <div class="intro-inner">
+        <div><p class="overline"><span></span> The December collection</p><h2 id="story-title">15 days of <em>you.</em></h2></div>
+        <p id="view-note">A new chapter opens at midnight in Kolkata. Scroll to find each day in order.</p>
       </div>
+    </section>
+    <div class="story-navigation"><nav id="day-strip" aria-label="Choose a day"></nav></div>
+    <div id="chapters" class="chapters" aria-label="Birthday stories"></div>
+    <section class="end-note" aria-label="End of the collection"><span aria-hidden="true">✦</span><p>With love, for Rinki.</p><a href="#top">Back to the beginning</a></section>
+    <noscript><p class="no-script">Enable JavaScript to open the story collection.</p></noscript>
+  </main>
 
-      <div class="grid" id="grid"></div>
-    </div>
-  </div>
-
-  <!-- modal -->
-  <div class="modal" id="nameModal" style="display:none">
-    <div class="dialog">
-      <h2>Apna naam likho 😊</h2>
-      <input id="nameInput" placeholder="Aapka naam..." />
-      <button class="btn" id="saveNameBtn">Save</button>
-    </div>
-  </div>
-
-  <template id="tileTpl">
-    <div class="tile">
-      <div class="emoji">❔</div>
-      <div class="tag" style="opacity:0;">?</div>
-    </div>
-  </template>
-
-<script>
-  const TOTAL = 20;
-  const SMILE_PROB = 0.10;
-
-  const nameModal = document.getElementById('nameModal');
-  const nameInput = document.getElementById('nameInput');
-  const saveNameBtn = document.getElementById('saveNameBtn');
-  const playerNameEl = document.getElementById('playerName');
-  const greetEl = document.getElementById('greet');
-  const scoreEl = document.getElementById('score');
-  const grid = document.getElementById('grid');
-  const template = document.getElementById('tileTpl');
-
-  const lsName = "eg_name";
-  const lsReveal = "eg_rev1";
-
-  function loadName(){ return localStorage.getItem(lsName) || ""; }
-  function saveName(n){ localStorage.setItem(lsName,n); }
-
-  function loadReveals(){
-    try{ return JSON.parse(localStorage.getItem(lsReveal) || "[]"); }
-    catch(e){ return []; }
-  }
-  function saveReveals(d){
-    localStorage.setItem(lsReveal, JSON.stringify(d));
-  }
-
-  let revealed = loadReveals();
-
-  function ensureName(){
-    let nm = loadName();
-    if(!nm){
-      nameModal.style.display = "flex";
-    } else {
-      start(nm);
-    }
-  }
-
-  saveNameBtn.onclick = ()=>{
-    const v = nameInput.value.trim();
-    if(!v) return;
-    saveName(v);
-    nameModal.style.display="none";
-    start(v);
-  };
-
-  function start(name){
-    playerNameEl.innerText = name;
-    greetEl.innerText = "Namaste " + name + "!";
-    updateScore();
-    renderGrid();
-  }
-
-  function updateScore(){
-    const smiles = revealed.filter(x=>x.r==="s").length;
-    scoreEl.innerText = `😊: ${smiles} / ${TOTAL}`;
-  }
-
-  function renderGrid(){
-    grid.innerHTML = "";
-    for(let i=0;i<TOTAL;i++){
-      const node = template.content.cloneNode(true);
-      const tile = node.querySelector('.tile');
-      const emoji = tile.querySelector('.emoji');
-      const tag = tile.querySelector('.tag');
-
-      const old = revealed.find(x=>x.i===i);
-
-      if(old){
-        tile.classList.add("revealed");
-        emoji.textContent = old.r==="s" ? "😊" : "😢";
-        tag.textContent = old.r==="s" ? "haa" : "nahi";
-        tag.classList.add(old.r==="s" ? "haa" : "nahi");
-        tag.style.opacity = "1";
-      } else {
-        tile.onclick = ()=>{
-          const smile = Math.random() < SMILE_PROB;
-          const result = smile ? "s" : "d";
-
-          revealed.push({i,r:result});
-          saveReveals(revealed);
-          updateScore();
-
-          tile.classList.add("flip");
-
-          // Reveal emoji after flip
-          setTimeout(()=>{
-            emoji.textContent = smile ? "😊" : "😢";
-            tag.textContent = smile ? "haa" : "nahi";
-            tag.classList.add(smile ? "haa" : "nahi");
-            tag.style.opacity = "1";
-            tile.classList.add("revealed");
-          }, 200);
-
-          // Smile → confetti  
-          if(smile){
-            confetti({ particleCount: 80, spread: 60, origin: { y: .6 }});
-          }
-          else{
-            tile.classList.add("shake");
-          }
-
-          // Full reset
-          if(revealed.length === TOTAL){
-            setTimeout(()=>{
-              revealed = [];
-              saveReveals([]);
-              updateScore();
-              renderGrid();
-            }, 700);
-          }
-        };
-      }
-
-      grid.appendChild(node);
-    }
-  }
-
-  document.addEventListener("DOMContentLoaded", ()=>{
-    let nm = loadName();
-    if(nm) nameInput.value = nm;
-    ensureName();
-  });
-</script>
+  <dialog id="viewer" aria-label="Artwork viewer">
+    <div class="viewer-top"><small id="viewer-position"></small><div class="viewer-tools"><button data-viewer="zoom" type="button" aria-pressed="false">Zoom in</button><button data-viewer="close" type="button" aria-label="Close artwork">Close</button></div></div>
+    <div class="viewer-body"><button data-viewer="prev" type="button" aria-label="Previous artwork">‹</button><figure><img alt=""><figcaption></figcaption></figure><button data-viewer="next" type="button" aria-label="Next artwork">›</button></div>
+  </dialog>
 </body>
 </html>

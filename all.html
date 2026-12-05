@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#29192d">
+  <meta name="description" content="Fifteen December stories for Rinki, in colour.">
+  <title>December, for Rinki</title>
+  <link rel="stylesheet" href="styles.css">
+  <script src="stories.js" defer></script>
+  <script src="app.js" defer></script>
+</head>
+<body data-view="all">
+  <a class="skip" href="#stories">Skip to the stories</a>
+  <header class="masthead">
+    <a class="wordmark" href="#top"><span aria-hidden="true">✦</span> For <em>Rinki</em></a>
+    <nav class="primary" aria-label="Main navigation">
+      <a class="journey-nav" href="#stories">The stories</a>
+      <a class="switch" data-view-link href="all.html">View all days</a>
+    </nav>
+  </header>
+
+  <main id="top">
+    <section class="opening" aria-labelledby="main-title">
+      <div class="opening-inner">
+        <div class="opening-copy">
+          <p class="overline"><span></span> December 01–15, 2026</p>
+          <h1 id="main-title">December,<br><em>for Rinki.</em></h1>
+          <p class="opening-note">Fifteen little stories for the person who makes an ordinary day worth keeping.</p>
+          <div class="countdown-wrap">
+            <p id="birthday-label">Until the birthday</p>
+            <div class="countdown" id="birthday-clock" aria-labelledby="birthday-label"></div>
+          </div>
+          <a class="primary-button" href="#stories">Start the story <span aria-hidden="true">✧</span></a>
+        </div>
+        <div class="opening-art" aria-label="Two painted portraits of Rinki">
+          <div class="sun-orbit" aria-hidden="true"></div>
+          <span class="hero-star one" aria-hidden="true">✧</span><span class="hero-star two" aria-hidden="true">✦</span>
+          <figure class="hero-print hero-print-main"><img src="assets/art/a002.jpg" alt="Gold-toned oil painting of Rinki"></figure>
+          <figure class="hero-print hero-print-small"><img src="assets/art/a068.jpg" alt="Blue floral portrait of Rinki"></figure>
+          <div class="date-seal" aria-hidden="true"><span>DEC</span><strong>15</strong><span>✦</span></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="intro" id="stories" aria-labelledby="story-title">
+      <div class="intro-inner">
+        <div><p class="overline"><span></span> The December collection</p><h2 id="story-title">15 days of <em>you.</em></h2></div>
+        <p id="view-note">A new chapter opens at midnight in Kolkata. Scroll to find each day in order.</p>
+      </div>
+    </section>
+    <div class="story-navigation"><nav id="day-strip" aria-label="Choose a day"></nav></div>
+    <div id="chapters" class="chapters" aria-label="Birthday stories"></div>
+    <section class="end-note" aria-label="End of the collection"><span aria-hidden="true">✦</span><p>With love, for Rinki.</p><a href="#top">Back to the beginning</a></section>
+    <noscript><p class="no-script">Enable JavaScript to open the story collection.</p></noscript>
+  </main>
+
+  <dialog id="viewer" aria-label="Artwork viewer">
+    <div class="viewer-top"><small id="viewer-position"></small><div class="viewer-tools"><button data-viewer="zoom" type="button" aria-pressed="false">Zoom in</button><button data-viewer="close" type="button" aria-label="Close artwork">Close</button></div></div>
+    <div class="viewer-body"><button data-viewer="prev" type="button" aria-label="Previous artwork">‹</button><figure><img alt=""><figcaption></figcaption></figure><button data-viewer="next" type="button" aria-label="Next artwork">›</button></div>
+  </dialog>
+</body>
+</html>
